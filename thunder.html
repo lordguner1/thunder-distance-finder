@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lightning Distance Finder ⚡</title>
+    <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2em;
+      margin-bottom: 20px;
+    }
+
+    button {
+      background: #ffcc00;
+      color: #000;
+      border: none;
+      padding: 15px 30px;
+      border-radius: 10px;
+      font-size: 1.2em;
+      cursor: pointer;
+      margin: 5px;
+      transition: transform 0.2s ease, background 0.3s ease;
+    }
+
+    button:hover {
+      background: #ffd633;
+      transform: scale(1.05);
+    }
+
+    .info {
+      margin-top: 20px;
+      font-size: 1.1em;
+    }
+
+    .result {
+      font-size: 1.4em;
+      margin-top: 20px;
+      font-weight: bold;
+      color: #00ffcc;
+    }
+
+    footer {
+      position: absolute;
+      bottom: 15px;
+      font-size: 0.9em;
+      color: #bbb;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+  </style>
+  </head>
+  <body>
+
+    <h1>⚡ Lightning & Thunder Distance Finder</h1>
+    <p class="info">
+      Click <b>"Start"</b> when you <b>see lightning</b>.<br>
+      Click again when you <b>hear thunder</b>.
+    </p>
+
+    <div class="buttons">
+      <button id="startButton">Start</button>
+      <button id="resetButton">Reset</button>
+    </div>
+
+    <div class="result" id="result"></div>
+
+    <footer>Speed of sound ≈ 343 m/s • 3 seconds ≈ 1 km</footer>
+
+    <script>
+    let startTime = null;
+    const startButton = document.getElementById('startButton');
+    const resetButton = document.getElementById('resetButton');
+    const result = document.getElementById('result');
+
+    // Start / Stop Button
+    startButton.addEventListener('click', () => {
+      if (!startTime) {
+        // Start timing
+        startTime = new Date();
+        startButton.textContent = "Stop (when you hear thunder)";
+        result.textContent = "";
+      } else {
+        // Stop timing
+        const endTime = new Date();
+        const timeDiff = (endTime - startTime) / 1000; // seconds
+        const distanceKm = (timeDiff / 3).toFixed(2);
+        const distanceMiles = (distanceKm * 0.621371).toFixed(2);
+
+        result.innerHTML = `
+          ⚡ Time Delay: ${timeDiff.toFixed(2)} seconds<br>
+          🌩️ Approx Distance: ${distanceKm} km (${distanceMiles} miles)
+        `;
+
+        // Reset start state
+        startButton.textContent = "Start";
+        startTime = null;
+      }
+    });
+
+    // Reset Button
+    resetButton.addEventListener('click', () => {
+      startTime = null;
+      startButton.textContent = "Start";
+      result.textContent = "";
+    });
+  </script>
+
+  </body>
+</html>
